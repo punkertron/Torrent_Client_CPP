@@ -165,7 +165,8 @@ void PieceManager::addToBitfield(const std::string& peerPeerId, const std::strin
 {
     std::lock_guard<std::mutex> lock(mutex);
     int bitPos = getIntFromStr(payload);
-    SPDLOG_INFO("Have: bitPos = {}. Value from this pos was {}", bitPos, peerBitfield[peerPeerId][bitPos]);
+    SPDLOG_INFO("Have: bitPos = {}. Value from this pos was {}", bitPos,
+                static_cast<bool>(peerBitfield[peerPeerId][bitPos]));
     peerBitfield[peerPeerId][bitPos] = true;
 }
 

@@ -1,5 +1,10 @@
 #include <filesystem>
 #include <fstream>
+#include <unistd.h>
+
+#ifdef __APPLE__
+#include <mach-o/dyld.h>
+#endif
 
 #include "TorrentClient.hpp"
 #include "cxxopts.hpp"
@@ -56,7 +61,17 @@ int main(int argc, char **argv)
     if (enableLogs)
     {
         char exePath[PATH_MAX];
-        ssize_t len = readlink("/proc/self/exe", exePath, sizeof(exePath) - 1);
+
+        ssize_t len = -1;
+
+#ifdef __APPLE__
+        uint32_t size = sizeof(exePath);
+        if (_NSGetExecutablePath(exePath, &size) == 0)
+            len = static_cast<ssize_t>(std::char_traits<char>::length(exePath));
+#else
+        len = readlink("/proc/self/exe", exePath, sizeof(exePath) - 1);
+#endif
+
         if (len != -1)
         {
             exePath[len] = '\0';
@@ -65,7 +80,7 @@ int main(int argc, char **argv)
             const std::string exeDir = std::string(exePath).substr(0, std::string(exePath).find_last_of('/'));
             const std::string logDir = exeDir + "/logs";
             logPath = logDir + "/logs.txt";
-            
+
             if (!std::filesystem::exists(logDir))
             {
                 std::filesystem::create_directory(logDir);

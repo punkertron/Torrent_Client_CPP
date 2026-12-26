@@ -6,7 +6,7 @@
 #include "Window.hpp"
 #include "spdlog/spdlog.h"
 
-int main(int argc, char **argv)
+int main(int argc, char** argv)
 {
     spdlog::set_level(spdlog::level::off);
 

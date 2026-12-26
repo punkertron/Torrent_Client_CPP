@@ -13,10 +13,10 @@ class Window : public QWidget
 {
     Q_OBJECT
    private:
-    QCheckBox *cbLogs;
-    QPushButton *buttonTorrentPath;
-    QPushButton *buttonDownloadDir;
-    QPushButton *buttonStartDownload;
+    QCheckBox* cbLogs;
+    QPushButton* buttonTorrentPath;
+    QPushButton* buttonDownloadDir;
+    QPushButton* buttonStartDownload;
 
     std::string torrentPath;
     std::string downloadDir;
@@ -26,12 +26,12 @@ class Window : public QWidget
     bool isLogsSetupDone = false;
     bool isLogsEnanabled = false;
 
-    QTextEdit *torrentPathText;
-    QTextEdit *downloadDirText;
-    QVBoxLayout *layout;
+    QTextEdit* torrentPathText;
+    QTextEdit* downloadDirText;
+    QVBoxLayout* layout;
 
-    QPushButton *newButtonObject(const char *buttonName, const QString &colour);
-    QProgressBar *newProgressBarObject(int val);
+    QPushButton* newButtonObject(const char* buttonName, const QString& colour);
+    QProgressBar* newProgressBarObject(int val);
 
     void initialScreen();
 
@@ -45,7 +45,7 @@ class Window : public QWidget
 
     void displayDownloadStatus();
 
-    void showCriticalMessageBox(const QString &message);
+    void showCriticalMessageBox(const QString& message);
 
    private slots:
     void openTorrent();
@@ -55,7 +55,7 @@ class Window : public QWidget
     void enableDisableLogs();
 
    public:
-    explicit Window(QWidget *parent = 0);
+    explicit Window(QWidget* parent = 0);
 };
 
 #endif  // WINDOW_HPP
